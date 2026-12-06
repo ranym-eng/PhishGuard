@@ -1,0 +1,52 @@
+PHISHGUARD - GUIDE POUR LA DEMONSTRATION
+
+PRESENTATION (environ cinq minutes)
+1. Problème : distinguer des URL de phishing et des URL légitimes à partir
+   de huit caractéristiques du texte de l'adresse.
+2. Source : PhiUSIIL, UCI, étiquettes existantes. Je n'ai pas inventé les labels.
+3. Préparation : retrait des doublons et des adresses invalides, inversion
+   explicite du label pour que 1 représente le phishing.
+4. Analyse : expliquer le graphique des classes, les longueurs et les corrélations.
+5. Méthode : domaines distincts entre apprentissage, validation et test.
+   Comparer référence majoritaire, arbres de profondeur 5 et 10, Random Forest.
+6. Résultats : lire les chiffres dans l'onglet Résultats du modèle et expliquer
+   les fausses alertes et les phishing manqués de la matrice de confusion.
+7. Démo : lancer l'app, saisir une URL ou un exemple, analyser, afficher les
+   variables, exporter le JSON, consulter les métriques, essayer une URL vide.
+8. Limite importante : performance sur ce corpus, pas une garantie sur Internet.
+   Toutes ses URL légitimes utilisent HTTPS ; discuter l'expérience sans HTTPS.
+
+QUESTIONS POSSIBLES
+Pourquoi pas les 54 caractéristiques originales ?
+Certaines utilisent le HTML ou des informations externes. Mon application
+reçoit uniquement une URL : elle recalcule les mêmes huit variables qu'au départ.
+
+Pourquoi utiliser une validation et un test ?
+La validation sert à choisir le modèle. Le test est réservé à l'évaluation finale.
+Le modèle final est réentraîné sur apprentissage + validation avant cette évaluation.
+
+Pourquoi regrouper les domaines ?
+Sinon deux URL du même site pourraient apparaître dans les deux ensembles,
+et la mesure serait trop favorable à la reconnaissance de sites déjà vus.
+
+Que contient le fichier Joblib ?
+Le modèle entraîné, l'ordre des variables et les métadonnées d'évaluation.
+L'API charge ce fichier une fois, puis applique le modèle aux nouvelles entrées.
+
+Que signifie un résidu en classification ?
+Ici c'est y - score. Pour une cible binaire, deux bandes sont attendues.
+Un résidu proche de +1 correspond à un phishing sous-estimé ; proche de -1,
+à une URL légitime fortement suspectée. Ce n'est pas une régression linéaire.
+
+Pourquoi le résultat peut-il être faux sur un nouveau lien ?
+Les huit variables décrivent une structure, pas le contenu ou la réputation.
+Le dataset est historique et présente des biais. Un test indépendant récent
+et une étude de calibration seraient nécessaires avant tout usage opérationnel.
+
+Quelle est la différence entre Flask et Waitress ?
+Flask définit les pages et les routes de l'API. Waitress sert l'application HTTP.
+
+COMMENT LIRE LE CODE
+Commencer par features.py, puis app.py. Ensuite lire preparer_donnees.py,
+entrainer.py et le notebook. Les fichiers de génération du PDF et du notebook
+servent à construire les livrables ; ils ne sont pas nécessaires pour lancer l'app.

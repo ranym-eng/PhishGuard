@@ -1,0 +1,15 @@
+test_adresses_invalides (test_projet.TestPhishGuard.test_adresses_invalides) ... ok
+test_adresses_valides (test_projet.TestPhishGuard.test_adresses_valides) ... ok
+test_api_identique_au_modele_sauvegarde (test_projet.TestPhishGuard.test_api_identique_au_modele_sauvegarde) ... ok
+test_aucune_connexion_au_site (test_projet.TestPhishGuard.test_aucune_connexion_au_site) ... ok
+test_domaines_et_doublons_separes (test_projet.TestPhishGuard.test_domaines_et_doublons_separes) ... ok
+test_extraction_connue (test_projet.TestPhishGuard.test_extraction_connue) ... ok
+test_json_invalide_et_mauvaise_methode (test_projet.TestPhishGuard.test_json_invalide_et_mauvaise_methode) ... ok
+test_metriques_recalculees (test_projet.TestPhishGuard.test_metriques_recalculees) ... ok
+test_modele_absent (test_projet.TestPhishGuard.test_modele_absent) ... ok
+test_pages_et_ressources (test_projet.TestPhishGuard.test_pages_et_ressources) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.996s
+
+OK

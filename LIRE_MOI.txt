@@ -1,0 +1,88 @@
+PHISHGUARD - MINI-PROJET MACHINE LEARNING
+Tasnym Mejri - L3 - ISI Kef
+Enseignante : Raouia BOUABDALLAH
+
+1. DEMARRAGE RAPIDE
+Le modèle est déjà entraîné et fourni dans model/phishguard.joblib.
+Ouvrir un terminal dans CE dossier. Python 3.12 est la version utilisée.
+
+    python -m venv .venv
+    .venv\Scripts\python.exe -m pip install -r requirements.txt
+    .venv\Scripts\python.exe app.py
+
+Sur macOS/Linux : remplacer .venv\Scripts\python.exe par .venv/bin/python.
+Ouvrir ensuite http://127.0.0.1:5000 dans un navigateur.
+Sous Windows, après installation, le fichier LANCER_PHISHGUARD.bat lance
+aussi l'application. Le terminal doit rester ouvert. Ctrl+C arrête le serveur.
+
+Dans le dossier actuel de travail, l'environnement Python parent existe déjà :
+    ..\.venv\Scripts\python.exe app.py
+
+2. CE QUI EST FOURNI
+- features.py : validation des URL et calcul des huit variables.
+- preparer_donnees.py : téléchargement officiel, nettoyage et groupes de domaines.
+- entrainer.py : séparation apprentissage/validation/test, comparaison et modèle final.
+- graphiques.py : graphiques de l'analyse et de l'évaluation.
+- app.py : serveur Flask et API REST ; Waitress sert l'application localement.
+- templates/ et static/ : interface HTML, CSS et JavaScript.
+- model/ : modèle final réellement entraîné.
+- phishguard_analyse.ipynb : notebook exécuté, avec sorties et explications.
+- resultats/ : métriques JSON, comparaison CSV, prédictions de test et figures.
+- output/pdf/rapport_phishguard.pdf : rapport complet.
+- API.txt : contrat de l'API et exemples curl/Postman.
+- GUIDE_ORAL.txt : scénario de démonstration et questions possibles.
+- FICHE_PHISHGUARD_BEL_FALE9I.txt : explication complète en tounsi bel latin.
+- test_projet.py : dix tests automatisés, regroupant plusieurs cas d'entrée.
+
+3. REPRODUIRE L'ENTRAINEMENT
+    python entrainer.py
+Le CSV source est déjà présent. Le téléchargement intervient seulement s'il
+manque. Le script recalcule toutes les variables et les partitions avec des
+graines fixes. Il entraîne les candidats, choisit le meilleur F1 sur validation,
+puis réentraîne sur apprentissage + validation et évalue sur le test réservé.
+Le modèle sauvegardé est exactement le modèle évalué sur ce test.
+
+Reconstruire le notebook et le rapport après un nouvel entraînement :
+    python creer_notebook.py
+    python creer_rapport.py
+
+4. VERIFIER
+    python -m unittest -v
+Les tests vérifient notamment les entrées invalides, les réponses API,
+l'absence de domaines communs, les métriques recalculées et la correspondance
+des prédictions de l'API avec celles du modèle sauvegardé.
+Le compte rendu des vérifications se trouve dans verification/.
+L'outil navigateur de l'environnement a expiré : la vérification visuelle de
+l'interface n'a pas pu être réalisée ici. Les tests Flask, HTTP réels et les
+contrôles de syntaxe et de références JavaScript sont décrits dans ce compte rendu.
+
+5. COMPRENDRE LES DONNEES
+data/PhiUSIIL_Phishing_URL_Dataset.csv est le CSV original UCI.
+data/urls_preparees.csv contient URL, phishing, les huit variables et le domaine.
+data/repartition.csv conserve les affectations exactes aux trois ensembles.
+Convention originale : label 1 = légitime, label 0 = phishing.
+Convention du projet : phishing = 1 - label, donc 1 = phishing et 0 = légitime.
+Les URL sont utilisées uniquement comme texte ; ne pas les visiter pour la démo.
+
+6. LIRE CORRECTEMENT LES RESULTATS
+Les métriques portent sur le test de ce dataset historique. Elles ne décrivent
+pas la capacité garantie à protéger une navigation réelle. Le corpus comporte
+un biais important : toutes ses URL légitimes utilisent HTTPS. Le rapport
+présente l'expérience sans HTTPS sur validation et les limites du modèle.
+Le score affiché n'est pas une probabilité calibrée garantie. Seuil fixé à 0,5.
+Le service ne visite aucune URL saisie, ne consulte ni réputation ni contenu.
+L'historique est uniquement en mémoire de la page et disparaît au rechargement.
+
+7. RENDU
+Le ZIP contient le rapport, le code, le modèle, les données nécessaires,
+les résultats, le notebook, les tests et les instructions de lancement.
+Vérifier son nom et lire le rapport avant de déposer le ZIP dans Classroom.
+
+8. SOURCE ET LICENCE DES DONNEES
+Arvind Prasad et Shalini Chandra (2024), PhiUSIIL Phishing URL (Website).
+UCI : https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset
+DOI : https://doi.org/10.1016/j.cose.2023.103545
+Licence : Creative Commons Attribution 4.0 (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+Le nettoyage et l'extraction de huit variables sont les transformations de ce projet.
+L'empreinte SHA-256 du CSV original est enregistrée dans resultats/bilan_donnees.json.

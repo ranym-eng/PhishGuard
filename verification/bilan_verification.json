@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-06",
+  "tests_automatises": {
+    "nombre": 10,
+    "statut": "OK",
+    "journal": "tests_automatises.txt"
+  },
+  "http_reel": {
+    "tests_get": [
+      {
+        "route": "/",
+        "statut": 200
+      },
+      {
+        "route": "/api/health",
+        "statut": 200
+      },
+      {
+        "route": "/api/metrics",
+        "statut": 200
+      },
+      {
+        "route": "/static/script.js",
+        "statut": 200
+      }
+    ],
+    "prediction": 200,
+    "url_vide": 400,
+    "curl": "Réponse identique à Requests, code de sortie 0"
+  },
+  "javascript": {
+    "syntaxe_node": "OK",
+    "references_elements_html": "OK dans le test des pages et ressources"
+  },
+  "notebook": {
+    "cellules_code_executees": 9,
+    "erreurs": 0
+  },
+  "rapport": {
+    "pages": 12,
+    "rendu_png": "12 pages rendues et inspectées visuellement"
+  },
+  "interface_navigateur": {
+    "statut": "NON VERIFIE VISUELLEMENT",
+    "raison": "L’outil de navigateur a expiré ; aucune capture ni validation visuelle revendiquée."
+  },
+  "metriques_test": {
+    "exactitude": 0.9952397743300423,
+    "precision": 0.9991709042670793,
+    "rappel": 0.9890031732136996,
+    "f1": 0.9940610393181193,
+    "roc_auc": 0.9976486200678315,
+    "pr_auc": 0.9979947583575336,
+    "brier": 0.004494605790287817
+  },
+  "domaines_communs": 0,
+  "sha256_modele": "aea5b6fd02e19ef767a02cadc2ca19642db47d925947dd4b2b85675aaeeb59f3",
+  "limites": [
+    "Résultats sur PhiUSIIL historique uniquement",
+    "Biais HTTPS et expérience sans HTTPS documentés",
+    "Pas de test temporel ni de corpus externe récent",
+    "Score non calibré sur données externes"
+  ]
+}

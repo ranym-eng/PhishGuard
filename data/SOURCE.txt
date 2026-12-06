@@ -1,0 +1,14 @@
+PhiUSIIL Phishing URL (Website)
+Auteurs : Arvind Prasad et Shalini Chandra (2024).
+Source : UCI Machine Learning Repository, dataset 967.
+Page : https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset
+DOI : https://doi.org/10.1016/j.cose.2023.103545
+Licence : Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+
+Le CSV original est redistribué sans modification.
+Les fichiers urls_preparees.csv et repartition.csv sont des dérivés : retrait
+des doublons et des URL invalides, inversion explicite du label, calcul de huit
+variables lexicales et affectation aux ensembles par domaine principal.
+L'empreinte du CSV original et les comptes du nettoyage sont conservés dans
+resultats/bilan_donnees.json.

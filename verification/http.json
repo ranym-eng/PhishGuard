@@ -1,0 +1,23 @@
+{
+  "tests_get": [
+    {
+      "route": "/",
+      "statut": 200
+    },
+    {
+      "route": "/api/health",
+      "statut": 200
+    },
+    {
+      "route": "/api/metrics",
+      "statut": 200
+    },
+    {
+      "route": "/static/script.js",
+      "statut": 200
+    }
+  ],
+  "prediction": 200,
+  "url_vide": 400,
+  "curl": "Réponse identique à Requests, code de sortie 0"
+}

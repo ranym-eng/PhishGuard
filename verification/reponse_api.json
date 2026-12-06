@@ -1,0 +1,20 @@
+{
+  "classe": 1,
+  "domaine": "example.com",
+  "message": "Estimation à partir du texte du lien ; aucune garantie sur la sécurité du site.",
+  "modele": "Random Forest",
+  "prediction": "suspecte",
+  "score_phishing": 0.9767245530783271,
+  "seuil": 0.5,
+  "url": "https://example.com/",
+  "variables": {
+    "https": 1,
+    "longueur_chemin": 1,
+    "longueur_domaine": 11,
+    "longueur_url": 20,
+    "nb_chiffres": 0,
+    "nb_points": 1,
+    "nb_tirets": 0,
+    "presence_arobase": 0
+  }
+}

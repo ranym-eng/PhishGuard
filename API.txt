@@ -1,0 +1,59 @@
+PHISHGUARD - DOCUMENTATION DE L'API
+Adresse locale : http://127.0.0.1:5000
+Lancement : python app.py
+
+POST /api/predict
+Content-Type: application/json
+Entrée : {"url":"https://example.com/"}
+Le corps doit être un objet JSON avec une chaîne url.
+URL complète HTTP ou HTTPS, nom d'hôte valide, maximum 4096 caractères.
+Les espaces de début et de fin sont retirés. Espaces internes et contrôles refusés.
+Les adresses sont traitées localement comme du texte.
+
+Réponse HTTP 200 (les scores dépendent du modèle livré) :
+{
+  "url": "https://example.com/",
+  "domaine": "example.com",
+  "prediction": "probablement_legitime",
+  "classe": 0,
+  "score_phishing": nombre entre 0 et 1,
+  "seuil": 0.5,
+  "variables": { huit variables numériques },
+  "modele": nom du modèle,
+  "message": explication des limites
+}
+La réponse concrète figure dans verification/reponse_api.json.
+À partir d'un score de 0,5 inclus : classe 1 et prediction "suspecte".
+En dessous : classe 0 et prediction "probablement_legitime".
+
+AUTRES ROUTES
+GET /                 : interface HTML.
+GET /api/health       : disponibilité du modèle ; 200 si chargé, 503 sinon.
+GET /api/metrics      : métriques test, validation, paramètres, partitions, versions.
+GET /api/features     : définition des huit variables.
+GET /api/examples     : quatre exemples pris dans le test (pas une nouvelle évaluation).
+GET /figures/<nom>    : figures PNG autorisées.
+
+ERREURS (JSON : {"erreur":"message compréhensible"})
+400 : JSON mal formé, champ absent ou mauvaise URL.
+404 : ressource introuvable.
+405 : méthode HTTP incorrecte.
+413 : requête de plus de 32768 octets.
+503 : modèle absent ; exécuter python entrainer.py.
+
+TEST CURL SOUS WINDOWS (PowerShell ; utiliser curl.exe)
+Le fichier verification/requete_api.json est fourni. Depuis le dossier projet :
+curl.exe -s -H "Content-Type: application/json" --data-binary "@verification/requete_api.json" http://127.0.0.1:5000/api/predict
+curl.exe -s http://127.0.0.1:5000/api/health
+
+TEST POSTMAN
+1. Choisir POST et http://127.0.0.1:5000/api/predict.
+2. Body -> raw -> JSON, puis saisir {"url":"https://example.com/"}.
+3. Send : vérifier HTTP 200, score dans [0,1] et les huit variables.
+4. Refaire avec {"url":""}, puis {"url":"javascript:alert(1)"} : HTTP 400.
+5. GET /api/metrics : comparer les chiffres à resultats/metriques.json.
+
+L'interface et l'API sont servies par la même application Flask.
+Les en-têtes limitent les scripts et ressources au service lui-même.
+Les URL sont affichées en texte, sans insertion HTML ni lien cliquable.
+Le serveur est local (127.0.0.1), avec quatre threads Waitress, sans mode debug.

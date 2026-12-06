@@ -1,0 +1,173 @@
+{
+  "modele": "Random Forest",
+  "variables": [
+    "longueur_url",
+    "longueur_domaine",
+    "nb_points",
+    "nb_tirets",
+    "nb_chiffres",
+    "presence_arobase",
+    "https",
+    "longueur_chemin"
+  ],
+  "seuil": 0.5,
+  "etiquettes": {
+    "0": "legitime",
+    "1": "phishing"
+  },
+  "selection": "F1 phishing sur validation ; test jamais utilisé pour choisir le modèle ou le seuil",
+  "partage": {
+    "apprentissage": {
+      "lignes": 138387,
+      "domaines": 118624,
+      "phishing": 57306,
+      "legitime": 81081
+    },
+    "validation": {
+      "lignes": 51603,
+      "domaines": 39542,
+      "phishing": 24932,
+      "legitime": 26671
+    },
+    "test": {
+      "lignes": 45376,
+      "domaines": 39542,
+      "phishing": 18278,
+      "legitime": 27098
+    }
+  },
+  "domaines_communs": 0,
+  "test": {
+    "exactitude": 0.9952397743300423,
+    "precision": 0.9991709042670793,
+    "rappel": 0.9890031732136996,
+    "f1": 0.9940610393181193,
+    "roc_auc": 0.9976486200678315,
+    "pr_auc": 0.9979947583575336,
+    "brier": 0.004494605790287817
+  },
+  "matrice_confusion": [
+    [
+      27083,
+      15
+    ],
+    [
+      201,
+      18077
+    ]
+  ],
+  "rapport_classification": {
+    "legitime": {
+      "precision": 0.9926330450080634,
+      "recall": 0.9994464536128127,
+      "f1-score": 0.9960280975322717,
+      "support": 27098.0
+    },
+    "phishing": {
+      "precision": 0.9991709042670793,
+      "recall": 0.9890031732136996,
+      "f1-score": 0.9940610393181193,
+      "support": 18278.0
+    },
+    "accuracy": 0.9952397743300423,
+    "macro avg": {
+      "precision": 0.9959019746375714,
+      "recall": 0.9942248134132561,
+      "f1-score": 0.9950445684251955,
+      "support": 45376.0
+    },
+    "weighted avg": {
+      "precision": 0.9952665735591981,
+      "recall": 0.9952397743300423,
+      "f1-score": 0.9952357427623874,
+      "support": 45376.0
+    }
+  },
+  "comparaison_validation": [
+    {
+      "modele": "Random Forest",
+      "exactitude": 0.9953491076100227,
+      "precision": 0.9989895723870342,
+      "rappel": 0.9913765442002246,
+      "f1": 0.9951684986109434,
+      "roc_auc": 0.9977804169352562,
+      "pr_auc": 0.9985022584867548,
+      "brier": 0.0043520918854749,
+      "f1_apprentissage": 0.9950582668886357
+    },
+    {
+      "modele": "Arbre profondeur 10",
+      "exactitude": 0.995290971455148,
+      "precision": 0.998707227406779,
+      "rappel": 0.9915369805871972,
+      "f1": 0.9951091878836671,
+      "roc_auc": 0.9979000689982935,
+      "pr_auc": 0.9980568424152748,
+      "brier": 0.004306826760222754,
+      "f1_apprentissage": 0.9948224657678257
+    },
+    {
+      "modele": "Arbre profondeur 5",
+      "exactitude": 0.9947677460612755,
+      "precision": 0.9995948464468033,
+      "rappel": 0.9895716348467832,
+      "f1": 0.994557987664772,
+      "roc_auc": 0.9949420189779083,
+      "pr_auc": 0.9947752426814818,
+      "brier": 0.005083882185111689,
+      "f1_apprentissage": 0.993945562711686
+    },
+    {
+      "modele": "Reference majoritaire",
+      "exactitude": 0.516849795554522,
+      "precision": 0.0,
+      "rappel": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.48315020444547796,
+      "brier": 0.48315020444547796,
+      "f1_apprentissage": 0.0
+    }
+  ],
+  "ablation_sans_https_validation": {
+    "exactitude": 0.9705637269151018,
+    "precision": 0.9963115275363548,
+    "rappel": 0.9425637734638216,
+    "f1": 0.9686926770955708,
+    "roc_auc": 0.9972000057771778,
+    "pr_auc": 0.9978344753273154,
+    "brier": 0.027571386108415887
+  },
+  "proportions_https": {
+    "0": 1.0,
+    "1": 0.4863006884476103
+  },
+  "parametres": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": 16,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 3,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 120,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "versions": {
+    "python": "3.12.10",
+    "scikit-learn": "1.8.0",
+    "pandas": "2.3.3",
+    "numpy": "2.3.5"
+  },
+  "source": "https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset",
+  "sha256_csv_brut": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6"
+}

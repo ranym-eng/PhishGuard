@@ -1,0 +1,1177 @@
+PHISHGUARD - TAFSIR BEL FALE9I, MEN A L Z
+Fiche b tounsi bel latin - niveau debutante L3
+Tasnym Mejri - ISI Kef - Machine Learning
+
+KIFECH TA9RA EL FICHE ?
+========================
+El fekra moch ta7fedh el code kelma b kelma. El fekra tefhem :
+chnowa yod5ol, chnowa ysir, chnowa yo5roj, w 3lech 5tarna kol etape.
+Les chiffres houni houma les resultats el ma7souba fel projet eli t7adher.
+Tal9ahom zeda fi resultats/metriques.json w fel rapport.
+Les exemples eli n9oulou 3lihom "tawdhi7i" houma bech nfahmou el fekra,
+moch preuves jdod 3la performance el modele.
+
+SOMMAIRE
+========
+01. El projet fi jomla wa7da
+02. Chnowa phishing, URL, domaine w chemin ?
+03. Chnowa Machine Learning supervise ?
+04. El dataset : menin jebneh w chnowa fih ?
+05. El nettoyage : chnowa na77ina ?
+06. X, y w el 8 variables
+07. features.py : kifech yet7awwel lien l ar9am
+08. Apprentissage, validation, test w domaines
+09. El modeles : reference, arbre, Random Forest
+10. Les parametres w 3lech nesta3mlouhom
+11. Kifech n5tarou el modele final
+12. entrainer.py etape b etape
+13. Les resultats w matrice de confusion
+14. Precision, rappel, F1, accuracy w scores o5rin
+15. Les graphiques : kifech ta9ra kol wa7ed
+16. Les residus w calibration
+17. El biais HTTPS w limites el projet
+18. Joblib : chnowa tsajjelna ?
+19. API, Flask, HTTP w JSON
+20. app.py : el traitement etape b etape
+21. HTML, CSS, JavaScript w el interface
+22. Voyage complet mta3 URL wa7da
+23. Kol fichier w chnowa ya3mel
+24. Kifech tlanci el projet
+25. Kifech t3awed el entrainement w les livrables
+26. Les tests : chnowa tverifa w chnowa mazelt
+27. Kifech t9addem el projet fel soutenance
+28. Questions el prof w reponses
+29. Problemes courants w kifech t7ellhom
+30. Petit dictionnaire
+31. Revision express w checklist
+
+
+01. EL PROJET FI JOMLA WA7DA
+============================
+PhishGuard application web : t7ot fiha URL, el programme y7awwelha l 8
+ar9am, w modele Machine Learning ya3ti estimation : lien suspect walla
+probablement legitime.
+
+El chaine el kbira :
+URL -> 8 variables numeriques -> modele deja met3allem -> score -> resultat.
+
+El modele yet3allem mel exemples el ma3roufin fel dataset.
+Ba3d el apprentissage, na3mloulou sauvegarde. Ki utilisateur y7ot lien,
+nesta3mlou el modele el mawjoud ; ma n3awdouch n3allmouh mel jdid.
+
+El application ta9ra texte el adresse. Ma temchich ta7ell el site bech
+tchouf contenu mte3ou. Ma ta3melch verification reputation en direct.
+Hedha 3lech el resultat estimation, moch certificat eli el site amn 100 %.
+
+
+02. CHNOWA PHISHING, URL, DOMAINE W CHEMIN ?
+===========================================
+Phishing : tentative de tromperie. Mathalan lien yethaher kima site
+ma3rouf bech y5allik ta3ti mot de passe walla informations personnelles.
+
+URL : el adresse el kemla, mathalan :
+    https://example.com/a-12?q=3
+
+Fi hedha el exemple :
+    https                 = protocole
+    example.com           = nom d'hote / domaine fel exemple
+    /a-12                 = chemin (path)
+    q=3                   = parametre de requete (query)
+
+El ? yebda les parametres. El chemin wa7dou ma fihouch ?q=3.
+Domain principal : mathalan login.example.com w www.example.com
+yetba3ou nafs el domaine principal example.com.
+
+Legitime fel dataset : el source 3tat el etiquette "legitime".
+Suspect fel application : el modele 3ta score phishing >= 0,5.
+El etiquette ma3roufa mel dataset w el prediction mta3 modele houma
+zouz 7ajet mo5talfin. El modele ynajjem yo8let.
+
+
+03. CHNOWA MACHINE LEARNING SUPERVISE ?
+=======================================
+T5ayel nwarriw modele barcha exemples m3a correction mte3hom :
+"hedhom les caracteristiques, w hedhi el classe el s7i7a".
+El modele yet3allem relations statistiques bin les caracteristiques
+w el classe. Ba3d njarbouh 3la exemples jdod ma t3allemch 3lihom.
+
+Supervise : 5ater 3anna reponse ma3roufa wa9t el apprentissage.
+Classification : 5ater el sortie categorie.
+Binaire : 5ater 3anna zouz classes : 0 w 1.
+
+Fel projet :
+    0 = legitime
+    1 = phishing
+
+El modele ma yefhemch el site kima el ensen. Yesta3mel el 8 variables
+w el relations eli t3allemhom. El programme ma fihouch simplement
+regle "lien twil = phishing". Les arbres yet3allmou des separations
+mel donnees.
+
+
+04. EL DATASET : MENIN JEBNEH W CHNOWA FIH ?
+===========================================
+Esmou PhiUSIIL Phishing URL (Website), mawjoud fi UCI.
+Source :
+https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset
+
+Fel fichier original 235 795 URL. El source ta3ti les labels deja.
+Ma sna3nech les labels men 3andna w ma 3tinech label ken 3la HTTPS.
+El corpus original fih 54 caracteristiques, menhom 7ajet yet7asbou
+mel HTML mta3 page. A7na nesta3mlou URL w label, w n7asbou variablesna.
+
+CSV = fichier tableau. Kol ligne exemple, kol colonne information.
+Pandas y9rah w y7ottou fi DataFrame : tableau n7ebbou ne5dmou bih fi Python.
+
+Fel source originale :
+    label = 1 : legitime
+    label = 0 : phishing
+
+Fel projet badalna el convention b :
+    phishing = 1 - label
+
+Donc :
+    URL legitime : label original 1 -> phishing = 0
+    URL phishing : label original 0 -> phishing = 1
+
+3lech ? Bech el classe positive fi precision/rappel/F1 tkoun phishing.
+"Positive" houni ya3ni el classe eli n7ebbou n9isou detection mte3ha,
+moch ya3ni 7aja behya.
+
+El source licence CC BY 4.0 : nesta3mlou el data m3a citation mta3 source
+w les auteurs, Arvind Prasad w Shalini Chandra. El attribution w les
+transformations maktouba fi data/SOURCE.txt.
+
+
+05. EL NETTOYAGE : CHNOWA NA77INA ?
+===================================
+preparer_donnees.py ya3mel el 5edma hedhi :
+1) Ya9ra CSV original. Ken fichier mawjoud, ma y3awdch yetelechargih.
+2) Ychouf les valeurs manquantes.
+3) Yna77i espaces mel louel w mel e5er mta3 URL.
+4) Ychouf ken nafs URL 3andha zouz labels mo5talfin.
+5) Yna77i les copies mta3 nafs URL.
+6) Yverifi format el URL.
+7) Y7awwel label w y7seb les variables.
+8) Ysajjel fichier prepare w bilan nettoyage.
+
+El chiffres fel projet :
+    Lignes originales                    235 795
+    Valeurs manquantes fi URL / label         0 / 0
+    URL b labels contradictoires             0
+    Copies retirees                        425
+    URL invalides retirees                   4
+    Lignes conservees                    235 366
+
+El calcul : 235 795 - 425 - 4 = 235 366.
+Menhom :
+    134 850 legitimes
+    100 516 phishing
+
+Doublon : nafs URL tet3awed. Na77ineha bech ma tkounch 3andha poids
+zeyed fi apprentissage simplement 5ater t3awdet.
+Valeur manquante : case fergha. Fi URL w label ma l9inech valeurs na9sa.
+Ma 3malnech imputation b moyenne walla mediane fel projet hedha.
+
+SHA-256 : empreinte numerique mta3 fichier source. T3awenna n3arfou
+ken fichier data tbaddel. El empreinte ma t9oulch el donnees s7a7 walla le ;
+ta3ti moyen n9arnou contenu fichier b version eli 5demna beha.
+
+
+06. X, y W EL 8 VARIABLES
+==========================
+Fel code :
+    X = df[FEATURES]
+    y = df.phishing
+
+X : el 8 ar9am eli el modele ychoufhom bech yetwa9a3.
+y : el reponse el s7i7a eli n3arfouha wa9t el apprentissage w evaluation.
+
+IMPORTANT : y ma yod5olch m3a X. Ken n7ottou reponse el s7i7a
+fel entrees, el modele yal9aha 9odemou w les resultats ywaliw moghaltin.
+URL w domaine_groupe ysir bihom preparation/verification, ama el texte
+mte3hom ma yod5olch directement lel Random Forest. El entree hiya 8 ar9am.
+
+Les variables :
+    longueur_url       : 9addech men caractere fel URL el kemla
+    longueur_domaine   : 9addech men caractere fi nom d'hote
+    nb_points          : 9addech men point '.' fel URL
+    nb_tirets          : 9addech men tiret '-' fel URL
+    nb_chiffres        : 9addech men chiffre ASCII men 0 l 9 fel URL
+    presence_arobase   : 1 ken @ mawjoud, 0 sinon
+    https              : 1 ken protocole HTTPS, 0 ken HTTP
+    longueur_chemin    : longueur el path, sans les parametres
+
+Exemple calcule avec features.py :
+    https://example.com/a-12?q=3
+
+    longueur_url       = 28
+    longueur_domaine   = 11
+    nb_points          = 1
+    nb_tirets          = 1
+    nb_chiffres        = 3
+    presence_arobase   = 0
+    https              = 1
+    longueur_chemin    = 5
+
+El chiffre 3 fi ?q=3 yet7seb m3a nb_chiffres 5ater na7sbou fel URL
+el kemla. Ama ?q=3 ma yod5olch fi longueur_chemin.
+El exemple hedha yfassar les variables ; ma ya3tich wa7dou label garanti.
+
+
+07. features.py : KIFECH YET7AWWEL LIEN L AR9AM
+================================================
+FEATURES : liste fiha esm les 8 colonnes b ordre ma3rouf.
+DESCRIPTIONS : dictionnaire ya3ti tafsir l kol variable.
+
+valider_url(valeur) :
+- Tverifi el valeur chaine de caracteres w moch fergha.
+- strip() yna77i espaces mel debut w mel e5er.
+- Trefuse URL akther men 4 096 caracteres.
+- Trefuse espaces internes w caracteres de controle.
+- urlsplit() y9assem URL l protocole, hote, path, query, fragment.
+- Tverifi HTTP walla HTTPS, el hote w el port.
+- Accepte IP syntaxiquement s7i7a w domaines internationaux valides.
+- Ken format 8alet, ta3mel raise ValueError b message mafhoum.
+
+Validation de format ma ta3nich verification eli el domaine existe
+walla eli site legitime. https://example.com/ lien syntaxiquement
+valide, ama validite de forme moch verdict de securite.
+
+extraire_variables(valeur) :
+- T3ayet l valider_url.
+- Ta9sem el adresse b urlsplit.
+- Ta3mel len(), count(), sum() w des tests.
+- Trajja3 dictionnaire fih les 8 valeurs.
+
+Mathalan int('@' in url) :
+el test ya3ti True walla False. int(True) = 1, int(False) = 0.
+
+Nafs fichier features.py yesta3mlou entrainer.py w app.py.
+Hedhi 7aja essentielle : les variables wa9t test application lezem
+yet7asbou kif kif m3a les variables wa9t apprentissage.
+
+
+08. APPRENTISSAGE, VALIDATION, TEST W DOMAINES
+==============================================
+T5ayel etudiant :
+Apprentissage = exercices b correction bech yet3allem.
+Validation    = devoir d'entrainement bech n5tarou el methode.
+Test          = examen final ma na5tarouch el methode 3la asesou.
+
+Fel projet :
+    Ensemble         URL         Domaines     Phishing
+    Apprentissage    138 387     118 624       57 306
+    Validation        51 603      39 542       24 932
+    Test              45 376      39 542       18 278
+
+Total = 235 366 URL. Domaines principaux distincts = 197 708.
+Aucun domaine principal commun bin les trois ensembles.
+
+3lech domaine ?
+T5ayel example.com/a fel train w example.com/b fel test.
+Hedhom ynajmou yetchabhou barcha 5aterhom men nafs site.
+Na3mlou groupement bech URL mta3 nafs domaine yab9aw fi nafs ensemble.
+
+tldextract ta3ref domaine principal w les suffixes connus.
+El projet yesta3mel liste livree m3a bibliotheque, sans requete Internet.
+Les suffixes prives zeda ma7soubin fi definition el groupes.
+
+GroupShuffleSplit ya9sem les GROUPES, moch pourcentage strict mta3 lignes :
+- 20 % mel domaines lel test, random_state = 42.
+- Men domaines eli b9aw, 25 % lel validation, random_state = 43.
+- Eli yeb9a lel apprentissage.
+
+Donc environ 60/20/20 mel domaines, ama el nombres mta3 URL mo5talfin
+5ater domaine ynajjem 3andou akther men URL. Ma t9oulch exactement
+60/20/20 mel lignes ; warri les comptes el reels.
+
+Data leakage = information mel reponse walla mel test tet3adda
+lel apprentissage walla lel choix mta3 modele. Tnajem ta3ti score yethaher
+behya ama ma y9issech generalisation b s7i7.
+
+
+09. EL MODELES : REFERENCE, ARBRE, RANDOM FOREST
+================================================
+A) Reference majoritaire / DummyClassifier
+Toujours yetwa9a3 classe el akther fel apprentissage : legitime.
+Hedha reference bech nchoufou ken el modeles yet3allmou 7aja utile.
+F1 phishing mte3ou = 0 : ma ydetecti 7atta URL phishing.
+El exactitude mte3ou 3al validation environ 51,68 %.
+
+B) Arbre de decision
+Kima chajra mta3 questions. Mathalan chajra tnajem ta9sem 3la
+variable longueur_chemin, ba3d HTTPS, ba3d variable o5ra.
+El questions w les seuils yet3allmou mel data ; ma ektebnehomch bel yed.
+Fi kol noeud, l'algorithme ylawwej 3la separation tna99es mel melange
+bin les classes. Le critere utilise houni esmou Gini.
+
+Jarrebna arbre profondeur max 5 w arbre profondeur max 10.
+Profondeur akber ta3ti possibilite de regles akther, ama tnajem zeda
+t5alli el modele yet3allem des details particuliers barcha.
+
+C) Random Forest
+Foret fiha 120 arbres. Les arbres yet3allmou avec du hasard controle :
+echantillons d'apprentissage varies w selection partielle des variables
+wa9t les separations. Hedha y5alli les arbres moch kolhom kif kif.
+
+Kol arbre ya3ti score mta3 classe phishing, w el foret ta3mel moyenne
+mta3 les scores. Ba3d n9arnou el moyenne m3a seuil 0,5.
+Hedhi moyenne de scores ; ma tfassarhech toujours b "9addech men arbre
+vote phishing" 5ater score kol arbre ynajjem ma ykounch 0 walla 1.
+
+
+10. LES PARAMETRES W 3LECH NESTA3MLOUHOM
+=========================================
+n_estimators = 120 : nombre d'arbres fel Random Forest.
+max_depth = 16 : profondeur maximale mta3 kol arbre fel foret.
+min_samples_leaf = 3 : minimum 3 exemples fi feuille wa9t construction.
+random_state = 42 : graine pour rendre el hasard reproductible.
+n_jobs = -1 : sklearn yesta3mel les coeurs disponibles pour accelerer.
+bootstrap = True : arbres yet3allmou men echantillons avec remise.
+max_features = 'sqrt' : sous-ensemble aleatoire de variables a chaque split.
+
+Fel arbres simples : profondeur max 5 walla 10, minimum feuille = 10.
+Hedhom limites pour controler complexite el modele.
+
+Overfitting : modele yet3allem details mta3 apprentissage barcha,
+ama ma ykounch behi 3la exemples jdod. Train behi wa7dou ma yekfich.
+Underfitting : modele simple barcha, ma yel9ach les relations utiles.
+
+Standardisation : changer echelle des variables, mathalan StandardScaler.
+Fel projet ma 7tajinehech m3a les arbres w Random Forest. El regles
+yet3allmou separations 3la valeurs mta3 kol variable.
+Ma t9oulch eli kol modele ML lezemlou standardisation.
+
+
+11. KIFECH N5TAROU EL MODELE FINAL
+===================================
+Kol candidat yet3allem 3al apprentissage, ba3d n9isou 3al validation.
+Le critere eli 5tarna bih houwa F1 mta3 phishing 3al validation.
+
+Modele                     F1 validation
+Random Forest              0,995168
+Arbre profondeur 10        0,995109
+Arbre profondeur 5         0,994558
+Reference majoritaire      0,000000
+
+Random Forest 3andha a3la F1 fel comparaison hedhi, donc 5tarneha.
+El far9 bin les trois modeles appris sghir. Ma nesta7a99ouch n9oulou
+Random Forest toujours a7sen partout ; hedha resultat hedha el protocole.
+
+Ba3d el choix, n3awdou n3allmou modele b nafs parametres 3la
+apprentissage + validation : 138 387 + 51 603 = 189 990 URL.
+El test yeb9a wa7dou, fih 45 376 URL.
+El modele final yet9ayem 3al test w yet7at fi fichier Joblib.
+
+Important : el modele eli tsajjel howa bidou eli 9asna resultat test mte3ou.
+Ma 3malnech choix des parametres 3la les resultats mta3 test.
+
+
+12. entrainer.py ETAPE B ETAPE
+===============================
+preparer() : ya3tina tableau ndhif w bilan el donnees.
+GroupShuffleSplit : ya3ti indices mta3 train, validation w test.
+assert ... isdisjoint(...) : yverifi ma famech domaine commun.
+df[FEATURES] : y7adher X b nafs ordre mta3 colonnes.
+modele.fit(X_train, y_train) : el modele yet3allem.
+mesurer(modele, X_validation, y_validation) : t7seb les metriques.
+sort_values('f1', ascending=False) : tartib men a3la F1 l a9al.
+clone(...) : ya3mel modele jdid b nafs parametres, sans apprentissage.
+fit 3la dev_idx : reentrainement 3la apprentissage + validation.
+predict_proba : ya3ti scores mta3 les classes.
+score >= 0.5 : ta7did classe phishing.
+residu = phishing - score : erreur probabiliste.
+joblib.dump : sauvegarde el modele final.
+generer_graphiques : creation mta3 les figures.
+
+El methode mesurer() tet3awed lel candidats w lel final.
+zero_division=0 ya3ti valeur 0 pour precision/F1 ken reference
+ma 3andhech predictions positives, au lieu ma t5arrej division par zero.
+
+Pourquoi classes_.index(1) ?
+predict_proba trajja3 colonne par classe. Nlawjou 3la position mta3
+classe 1 bech na5dhou score phishing explicitement.
+
+Pourquoi pd.DataFrame([...], columns=FEATURES) fel API ?
+Bech n7ottou valeurs fi tableau b nafs noms w ordre eli t3allem bihom
+el modele. Tableau wa7ed utilisateur = ligne wa7da w 8 colonnes.
+
+
+13. LES RESULTATS W MATRICE DE CONFUSION
+========================================
+El test fih 45 376 URL. Fel tableau : lignes = classe s7i7a,
+colonnes = classe eli el modele 9alha.
+
+                         Prediction legitime   Prediction phishing
+Vraiment legitime        27 083                 15
+Vraiment phishing        201                    18 077
+
+27 083 = vrais negatifs (VN) : legitime w el modele 9al legitime.
+15     = faux positifs (FP) : legitime ama el modele 3mal alerte.
+201    = faux negatifs (FN) : phishing ama el modele ma detectahch.
+18 077 = vrais positifs (VP) : phishing w el modele detectah.
+
+Nombre s7i7 = 27 083 + 18 077 = 45 160.
+Nombre 8alet = 15 + 201 = 216.
+Total = 45 160 + 216 = 45 376.
+
+Fel sujet mte3na faux negatif ya3ni lien phishing fet mel detection.
+Faux positif ya3ni alerte 3la lien legitime. Zouz types d'erreurs
+lezem net7addthou 3lihom, moch nwarriw score behi bark.
+
+
+14. PRECISION, RAPPEL, F1, ACCURACY W SCORES O5RIN
+=================================================
+Accuracy / exactitude : men les predictions el kol, 9addech s7i7 ?
+    (VP + VN) / total = 45 160 / 45 376 = 99,52 %.
+
+Precision phishing : men les liens eli 3malna 3lihom alerte,
+9addech phishing b s7i7 ?
+    VP / (VP + FP) = 18 077 / 18 092 = 99,92 %.
+
+Rappel phishing / recall : men les liens phishing el mawjoudin,
+9addech detectinehom ?
+    VP / (VP + FN) = 18 077 / 18 278 = 98,90 %.
+
+F1 : moyenne harmonique bin precision w rappel.
+    F1 = 2 * precision * rappel / (precision + rappel)
+    F1 test = 0,994061, soit environ 99,41 %.
+0,9941 w 99,41 % nafs echelle b presentation mo5talfa.
+
+Precision t9oullek 3la les alertes.
+Rappel y9oullek 3la les phishing eli l9inehom.
+Moch nafs el question : lezem tfarra9 binethom.
+
+ROC AUC = 0,997649.
+Y9is el capacite mta3 scores bech yrattbou classes 3la plusieurs seuils.
+Houwa moch el accuracy mta3 seuil 0,5.
+
+Average Precision = 0,997995.
+Resume mta3 precision-rappel 3la plusieurs seuils. Fel code yet7at
+sous cle 'pr_auc', ama fonction el calcul hiya average_precision_score.
+Ma na5ltouch bin el score hedha w F1 walla accuracy.
+
+Brier score = 0,004495 environ.
+Moyenne mta3 (score - vraie classe)^2. A9al a7sen fi hedha el critere.
+Ma ya3nich eli kol score mawjoud fel application probabilité garantie
+3la n'importe quel nouveau lien.
+
+
+15. LES GRAPHIQUES : KIFECH TA9RA KOL WA7ED
+===========================================
+Tal9ahom fi resultats/figures/.
+
+01_classes.png : nombre legitime w phishing ba3d nettoyage.
+Nchoufou el repartition w ken classe akther barcha mel o5ra.
+
+02_longueurs.png : boxplots mta3 longueurs selon classe, men apprentissage.
+El trait fel boite mediane. El boite tlem el nos el westani mel valeurs.
+Les points extremes masqués pour lisibilite ; ma na77inehomch mel data
+3la ases el graphique. El valeurs fel groupes ynajmou yetda5lou.
+
+03_correlations.png : carte mta3 correlations Pearson 3al apprentissage.
+Proche +1 : variables yatla3ou m3a b3adhhom.
+Proche -1 : wa7da tatla3 w o5ra tahbet fi relation lineaire.
+Proche 0 : relation lineaire d3ifa ; ma ya3nich barcha relations
+non lineaires impossibles. Correlation ma tethbetch causalite.
+
+04_comparaison.png : F1 mta3 candidats 3al validation.
+Moch metriques finales mta3 test.
+
+05_confusion.png : les bonnes predictions w types d'erreurs.
+Tnajem ta3ti les 4 nombres w tfassar kol wa7ed.
+
+06_courbes.png : ROC w precision-rappel, mel scores 3al test.
+Tfassar comportement a plusieurs seuils.
+
+07_residus.png : residus y - score, w distribution mte3hom.
+Tafsir el details fel partie 16.
+
+08_importances.png : 9addech les variables nesta3mlouhom el arbres
+fel reductions d'impurete. HTTPS, chemin w autres variables ysahmou.
+Importance ma ta3nich cause ; tnajem tet2athar b nombre valeurs variable.
+
+09_calibration.png : score moyen vs frequence reelle de phishing
+fi groupes mta3 scores. Proximite mel diagonale indication de calibration
+3al test hedha, moch preuve de fiabilite universelle.
+
+10_arbre_pedagogique.png : arbre sghir de profondeur 3 bech nefhmou
+kifech les questions yetrattbou. Hedha illustration ; el modele final
+eli fel application Random Forest b 120 arbres, profondeur max 16.
+
+
+16. LES RESIDUS W CALIBRATION
+==============================
+El consigne t7eb graphique residuel. Fi classification binaire
+na3mlou residu probabiliste :
+    e = y - score_phishing
+
+Exemples tawdhi7iya :
+Vrai phishing (y=1), score=0,95 : residu = 0,05, proche men zero.
+Vrai phishing (y=1), score=0,10 : residu = 0,90, phishing sous-estime.
+Vrai legitime (y=0), score=0,10 : residu = -0,10, proche men zero.
+Vrai legitime (y=0), score=0,90 : residu = -0,90, forte fausse alerte.
+
+Ki y=1, e=1-score ; ki y=0, e=-score. Donc fel graphique bech tchouf
+zouz bandes. Hedha attendu, moch automatiquement probleme fel code.
+Ma ne5douch interpretation mta3 regression lineaire w nlas9ouha
+houni : el cible 0/1 w el score bin 0 w 1.
+
+Calibration : ken barcha exemples 3andhom score 0,8, n7ebbou nchoufou
+ken environ 80 % menhom phishing. Courbe calibration t9aren score
+moyen b proportion phishing observee fi intervalles.
+El projet ywarri el courbe, ama ma 3malch calibration 3la corpus
+externe recent. Ma t9oulch "score 80 % ya3ni site dangereux b certitude 80 %".
+
+
+17. EL BIAIS HTTPS W LIMITES EL PROJET
+======================================
+Hedhi partie mohema fel soutenance, 5ater les scores 3alyin barcha.
+Fel dataset el ndhif :
+    URL legitimes : 100 % utilisent HTTPS.
+    URL phishing : environ 48,63 % utilisent HTTPS.
+
+Donc el modele ynajjem yesta3mel HTTPS comme indice 9wi.
+Ama fel realite, lien phishing zeda ynajjem yesta3mel HTTPS.
+HTTPS ya7mi el connexion par chiffrement ; ma yethbetch eli sa7eb
+site legitime. Hakka ykoun el biais de collecte mo2athther 3al score.
+
+Ablation = na77iw variable w n3awdou njarbou bech nefhmou contribution.
+3malna modele b nafs type, sans variable HTTPS, 3al apprentissage,
+w 9asneh 3al VALIDATION :
+    F1 sans HTTPS = 0,968693 environ.
+    F1 Random Forest avec HTTPS, validation = 0,995168 environ.
+
+Zouz hedhouma validation. El 0,994061 eli 9olneh 9bal houwa TEST,
+donc ma n9arnouch validation sans HTTPS b test avec HTTPS kima
+law ken nafs les donnees. El comparaison el directe hiya validation
+avec w sans, m3a el meme protocole de cette experience.
+
+El resultat sans HTTPS ywarri signal fel variables el o5rin.
+Ma ya3nich eli kol les biais tna77aw. Mazelet historique el corpus,
+tari9et collecte w 7ajet o5rin tnajem t2athther.
+
+Limites :
+- Test par domaine, ama ma famech evaluation temporelle.
+- Ma jarrebnech 3la corpus externe recent.
+- Ma nchoufouch HTML, redirections walla reputation actuelle.
+- Nouvelle campagne tnajem ta3ti liens ressemblent l liens ordinaires.
+- Model ynajjem ya3mel faux positifs w faux negatifs.
+
+Jomla behya : "Les performances sont elevees sur ce test de PhiUSIIL,
+mais elles ne constituent pas une garantie de detection sur Internet."
+
+
+18. JOBLIB : CHNOWA TSAJJELNA ?
+===============================
+model/phishguard.joblib fih paquet :
+    modele    : Random Forest deja met3allma
+    variables : liste w ordre mta3 les 8 colonnes
+    metadata  : parametres, metriques, partitions, versions w source
+
+joblib.dump(...) : n7afdh el objet Python fel fichier.
+joblib.load(...) : narj3ou na9raw el objet.
+
+El application tchargi el modele marra ki tebda. Ki t7ot URL,
+ta3mel prediction b modele mawjoud, sans fit() men jdid.
+Tal9a modele en fichier wa7dou, moch juste code RandomForestClassifier
+feragh. El apprentissage eli sar houwa eli y5allih ynajjem yetwa9a3.
+
+Version el Python w bibliotheques mohemin bech na9raw modele kif kif.
+requirements.txt ya3ti el dependances mta3 projet, menhom sklearn 1.8.0.
+
+
+19. API, FLASK, HTTP W JSON
+============================
+API kima guichet : tab3ath demande b format ma3rouf, trajja3lek reponse.
+El interface ma te5demch el Random Forest wa7adha fel navigateur.
+Tab3ath URL lel backend, w backend ya3ti el prediction.
+
+Flask : bibliotheque Python n7adrou beha les routes.
+Route : adresse d'une fonctionnalite, mathalan /api/predict.
+HTTP : el protocole eli navigateur w serveur yetkalmou bih.
+GET : demander information, mathalan metriques.
+POST : tab3ath donnees bech ya3mel traitement, mathalan analyse URL.
+JSON : format texte mratteb b cles w valeurs.
+
+Demande :
+    POST /api/predict
+    Content-Type: application/json
+    {"url":"https://example.com/"}
+
+El reponse fiha :
+    url            : el adresse eli ta9rat comme texte
+    domaine        : nom d'hote extrait
+    prediction     : "suspecte" walla "probablement_legitime"
+    classe         : 1 walla 0
+    score_phishing : nombre bin 0 w 1
+    seuil          : 0.5
+    variables      : dictionnaire mta3 les 8 valeurs
+    modele         : esm modele
+    message        : tawdhi7 mta3 limites
+
+Fichier verification/reponse_api.json fih reponse reellement ma7souba
+pour https://example.com/. Ken n7ebbou chiffre reel, na9raw fichier
+hedha walla n3ayetou lel API, ma ne5tar3ouch score.
+
+Seuil :
+    score < 0,5  -> classe 0 -> probablement legitime
+    score >= 0,5 -> classe 1 -> suspecte
+Ken score exactement 0,5, el projet ya3ti classe 1.
+Nafs règle fel evaluation w fel API.
+
+Les routes :
+    GET  /                 : page HTML
+    GET  /api/health       : est-ce que modele charge ?
+    GET  /api/metrics      : resultats w informations du modele
+    GET  /api/features     : definition mta3 les 8 variables
+    GET  /api/examples     : exemples mta3 demonstration
+    POST /api/predict      : prediction pour URL wa7da
+    GET  /figures/<nom>    : affichage des figures autorisees
+
+Codes HTTP :
+    200 : traitement reussi
+    400 : demande / URL invalide
+    404 : ressource moch mawjoudha
+    405 : mauvaise methode, mathalan GET fi route POST
+    413 : corps de requete akber mel limite
+    503 : modele absent / service de prediction indisponible
+
+Hedhom el erreurs attendues, moch les plantages. Programme behi
+ya3ref yrefuse demande 8alta w yfassar 3lech.
+
+
+20. app.py : EL TRAITEMENT ETAPE B ETAPE
+========================================
+creer_application() :
+Ta3mel objet Flask, ta7ot limite taille requete, tchargi le paquet Joblib
+w tverifi liste variables. Ba3d t3arref routes w gestion erreurs.
+
+predire() mta3 POST /api/predict :
+1) Yverifi modele mawjoud.
+2) request.get_json(silent=True) ya9ra el JSON.
+3) Yverifi eli JSON objet, moch liste walla texte simple.
+4) Ya5ou champ url w y3ayet l valider_url.
+5) Y3ayet l extraire_variables.
+6) Ya3mel DataFrame ligne wa7da, 8 colonnes.
+7) predict_proba ya3ti score phishing.
+8) Y9aren score b seuil 0,5.
+9) jsonify ya7awwel el dictionnaire l reponse JSON.
+
+try / except : n7awlou traitement, w ken ValueError t7eb tahbet,
+nraj3ou HTTP 400 b message mafhoum au lieu trace technique lel utilisateur.
+
+before_request : ya7mi limite taille 32 768 octets 9bal traitement.
+after_request : yzid entetes HTTP, menhom politiques pour ressources
+locales w no-store pour reponses API.
+
+Waitress : serveur WSGI ychaghel application Flask. Ki na3mlou
+python app.py, ya5dem 3la 127.0.0.1:5000 b 4 threads, sans debug.
+127.0.0.1 = ordinateur mte3ek. 5000 = port mta3 service.
+Hedha serveur local, pas hebergement cloud public.
+
+if __name__ == '__main__' : el bloc yetnaffedh ki tlanci fichier
+directement. Ken test yimporti app.py, el serveur ma yabdech wa7dou.
+
+
+21. HTML, CSS, JAVASCRIPT W EL INTERFACE
+========================================
+templates/index.html = structure el page : titres, formulaire, tableaux.
+static/style.css = apparence : couleurs, tailles, grille, adaptation ecran.
+static/script.js = comportement : clics, appel API, resultat, historique.
+static/shield.svg = dessin vectoriel mta3 logo.
+
+HTML kima structure mta3 dar.
+CSS kima decoration w disposition.
+JavaScript kima les actions eli ysirou ki tenzel 3la bouton.
+
+Fel script.js :
+appelerAPI() : ya3mel fetch, ya9ra JSON, yverifi statut w ygesti erreurs.
+Delai 15 secondes : ken serveur ma yjewbch, ya3ti message de timeout.
+afficherResultat() : y7ot titre, domaine, score w les 8 variables.
+afficherHistorique() : ywarri e5er analyses, maximum 8 fi memoire.
+chargerMetriques() : ya9ra les metriques el sauvegardees mel API.
+chargerExemples() : yzid boutons mta3 exemples.
+chargerDefinitions() : ya7ot definitions el variables fel tableau.
+
+Ki nenzelou Analyser :
+- preventDefault() ywa9ef rechargement automatique el formulaire.
+- Nverifiw el champ moch feragh.
+- Ndesactiviw bouton wa9t traitement bech ma tab3athch barcha demandes.
+- fetch('/api/predict', ...) yab3ath JSON.
+- await yestanna el reponse, ba3d yaffichi resultat.
+- finally yrajja3 bouton disponible, 7atta ken fama erreur.
+
+Les onglets ybadlou partie visible mel page. Metriques el onglet
+Resultats houma metriques test, w tableau comparaison houwa validation.
+Ma na5ltouch bin les deux.
+
+Export JSON : telecharge resultat el analyse el actuelle fi fichier.
+Historique : fi memoire JavaScript bark. Ken ta3mel refresh, yetna77a.
+Effacer yna77i liste affichage, ma yna77ich dataset walla modele.
+Revoir yaffichi resultat ma7foudh fel session, ma y3awedch appel modele.
+
+Les exemples eli men dataset yet7attou fel champ ki tenzel 3lihom.
+Les URL ma tet7allech. Hedhom premiers exemples de chaque classe mel
+test, moch preuve jdidha eli modele behi juste 5ater exemple wa7ed s7i7.
+
+textContent yaffichi el entree comme texte. Ma nesta3mlouch URL
+comme code HTML bech contenu saisi ma yetnaffedhch fel page.
+
+
+22. VOYAGE COMPLET MTA3 URL WA7DA
+=================================
+1) Tkteb https://example.com/ fel champ.
+2) JavaScript ya5ou texte el champ.
+3) Yeb3ath {"url":"https://example.com/"} lel API.
+4) Flask yverifi format URL.
+5) features.py y7seb les 8 variables.
+6) DataFrame ywalli fih ligne wa7da.
+7) Random Forest el chargee ta3ti score.
+8) Flask yrajja3 JSON b classe, score w variables.
+9) JavaScript yaffichi resultat w yzidou lel historique.
+
+Entree utilisateur : URL bark. L'utilisateur ma y7tajch y3abbi
+manuellement longueurs, nombre chiffres walla autres variables.
+El etiquette el s7i7a mta3 nouveau lien ma na3rfouhech automatiquement ;
+houwa el modele eli yetwa9a3. Donc ma njam3ouch nouvelle analyse
+comme donnee etiquetee s7i7a bech n3awdou n3allmou biha sans verification.
+
+
+23. KOL FICHIER W CHNOWA YA3MEL
+================================
+features.py
+El calcul commun mta3 variables w validation des entrees.
+
+preparer_donnees.py
+Telechargement officiel ken source absent, nettoyage, variables,
+domaines w bilan. Y5arrej data/urls_preparees.csv.
+
+entrainer.py
+Separe, ya3mel fit lel candidats, ya9sem evaluation, y5tar,
+y3awed apprentissage final, ysajjel model w metriques.
+
+graphiques.py
+Ya3mel les 10 figures b Seaborn w Matplotlib.
+
+app.py
+Backend Flask, les routes, chargement modele w serveur Waitress.
+
+templates/index.html, static/style.css, static/script.js
+El page, el design, w les interactions.
+
+model/phishguard.joblib
+Modele final deja entraine, avec ordre variables w metadata.
+
+data/PhiUSIIL_Phishing_URL_Dataset.csv
+Fichier original UCI.
+
+data/urls_preparees.csv
+URL + cible phishing + 8 variables + domaine_groupe.
+
+data/repartition.csv
+Pour kol URL : classe, domaine principal w ensemble affecte.
+
+data/SOURCE.txt
+Source, auteurs, licence w transformations.
+
+resultats/bilan_donnees.json
+Comptes du nettoyage, types, nombre domaines w empreinte source.
+
+resultats/comparaison_validation.csv
+Metriques candidats 3al validation w F1 apprentissage.
+
+resultats/metriques.json
+Resultats finaux, parametres, partitions, versions w experience HTTPS.
+
+resultats/predictions_test.csv
+Pour kol URL test : vraie classe, prediction, score w residu.
+
+resultats/exemples.json
+Quatre exemples de demonstration, deux par classe, pris mel test.
+
+phishguard_analyse.ipynb
+Notebook avec explications, code, tableaux w graphiques. Les 9 cellules
+de code mta3 version livree executees, sans sortie d'erreur.
+
+creer_notebook.py
+Construit notebook w yexecutih. Mohem pour reproduire livrable,
+ama lancement application ma y7tajch execution mte3ou kol marra.
+
+creer_rapport.py
+Ya9ra metriques w figures w ygeneri rapport PDF de 12 pages.
+
+test_projet.py
+Tests automatiques avec unittest.
+
+verifier_http.py
+Ylanci serveur temporaire sur port 5073, yjarrab HTTP avec Requests
+w curl ken mawjoud, ysajjel preuve de reponse, ba3d ysakker serveur.
+Pour usage application normal : python app.py, port 5000.
+
+verification/
+Journaux tests, requete/reponse API, tests HTTP w bilan des verifications.
+
+API.txt
+Contrat API, routes, erreurs, exemples curl w Postman.
+
+GUIDE_ORAL.txt
+Version courte en francais pour presentation.
+
+LIRE_MOI.txt / README.md
+Instructions de prise en main et organisation du depot.
+
+requirements.txt
+Les bibliotheques Python eli projet y7tajhom.
+
+LANCER_PHISHGUARD.bat
+Raccourci Windows : yesta3mel environnement virtuel local ken mawjoud,
+sinon environnement parent, sinon commande python. Lezem dependencies
+installees. El fichier ylanci serveur, ba3d enti ta7ell navigateur.
+
+emballer.py
+Ya3mel ZIP de rendu w yverifi integrite. Ma y7ottch environnement
+virtuel, cache, .work walla .git fel ZIP.
+
+.gitignore
+Y9oul l Git chnowa fichiers temporaires/configurations a ignorer.
+El dossiers el mabdouin b point mahoumech les livrables pedagogiques.
+
+
+24. KIFECH TLANCI EL PROJET
+============================
+Fel ordinateur eli t7adher fih projet, dependencies deja installees.
+Ta7el PowerShell w ta3mel :
+
+    cd "D:\Downloads\ml tasnym\phishguard"
+    ..\.venv\Scripts\python.exe app.py
+
+Ba3d ta7el navigateur 3la :
+    http://127.0.0.1:5000
+
+Khalli terminal ma7loul. Ki t7eb tsakker serveur : Ctrl+C fel terminal.
+Lancer fichier LANCER_PHISHGUARD.bat zeda ynajjem ya3mel nafs el 5edma.
+
+Ken clone/telecharge el projet fi ordinateur jdid, men dossier projet :
+
+    python -m venv .venv
+    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+    .\.venv\Scripts\python.exe app.py
+
+Python 3.12 hiya version el utilisee fel rendu.
+El environnement virtuel .venv kima boite mta3 outils pour projet.
+Ma yod5olch fel ZIP walla Git 5ater ynajjem yet3awed yetsna3 b requirements.
+
+Scenario rapide :
+1) Tverifi modele pret.
+2) T7ot URL complete walla tenzel exemple pour remplir champ.
+3) Tenzel Analyser le lien.
+4) Tchouf estimation, score w les caracteristiques.
+5) Tjarreb afficher variables w export JSON.
+6) Tchouf onglet Resultats puis Comprendre.
+7) Tjarreb champ feragh : lezem message mafhoum.
+
+
+25. KIFECH T3AWED EL ENTRAINEMENT W LES LIVRABLES
+=================================================
+El modele deja mawjoud ; pour usage normal, lancement app.py yekfi.
+Ken t7eb ta3mel reproduction, men dossier projet :
+
+    ..\.venv\Scripts\python.exe entrainer.py
+    ..\.venv\Scripts\python.exe creer_notebook.py
+    ..\.venv\Scripts\python.exe creer_rapport.py
+    ..\.venv\Scripts\python.exe -m unittest -v
+
+Hedhom les commandes avec environnement parent mta3 dossier actuel.
+Ken environnement local jdid, esta3mel .\.venv\Scripts\python.exe
+fi blaset ..\.venv\Scripts\python.exe.
+
+Ordre el 5edma :
+donnees -> preparation -> split -> entrainement -> evaluation -> figures
+-> notebook -> rapport -> tests -> archive.
+
+Ken tbaddel calcul variable fi features.py : lezem t3awed entrainement,
+metriques, notebook w rapport. El fichier Joblib el 9dim t3allem
+3la calcul 9dim. Liste colonnes wa7adha ma tethbetch eli calcul ma tbaddelch.
+
+Ken tbaddel CSS walla texte interface bark : ma yelzemch entrainement jdid.
+Ken serveur charge modele 9dim w enti 3awadt entrainement, a3mel
+Ctrl+C w relance app.py bech ychargi el fichier Joblib el jdid.
+
+Emballage :
+    ..\.venv\Scripts\python.exe emballer.py
+
+El ZIP yetsajjel fi dossier parent, esmou :
+    rendu_phishguard_mejri_tasnym.zip
+
+Enti tnajem ta3ti code w modele deja entraine. El prof tnajem tlanci
+application sans ma t3awed barcha apprentissage pour kol demonstration.
+
+
+26. LES TESTS : CHNOWA TVERIFA W CHNOWA MAZELT
+==============================================
+Commande :
+    ..\.venv\Scripts\python.exe -m unittest -v
+
+El version livree fih 10 methodes de test, menhom barcha sous-cas.
+El journal tests fi verification/tests_automatises.txt.
+
+Tverifa :
+- Extraction mta3 exemple ma3rouf ta3ti les 8 valeurs s7a7.
+- URL valide yetsamma valide, invalides ytraj3ou 400.
+- JSON 8alet, champ absent w mauvaise methode sont geres.
+- Requete kbira tetrefedh b 413.
+- API ta3ti nafs scores mta3 modele/predictions sauvegardees.
+- Ma fama 7atta connexion lel site pendant prediction fel test.
+- Pages w ressources mawjoudin, identifiants HTML mta3 script mawjoudin.
+- Modele absent ya3ti 503 pour prediction, page reste accessible.
+- Domaines ma yet5altouch bin les ensembles.
+- Les metriques yet3awdou yet7asbou mel predictions w ya3tiw nafs valeurs.
+
+HTTP reel zeda tverifa : GET accueil/health/metrics/script, POST valide,
+POST URL fergha. Requests w curl 3taw reponse identique.
+Syntaxe JavaScript tverifet b Node. Notebook execute sans erreurs.
+Rapport PDF : 12 pages rendues en images w inspectees.
+
+El limite el lezem tet9al : outil navigateur mta3 environnement saretlou
+expiration. Donc apparence visuelle w interactions dans navigateur
+ma tvalidawch visuellement houni. Les tests API/HTTP ma y3awdouch
+verification visuelle complete. El bilan y9oul hedha explicitement.
+
+Test qui passe ma ya3nich programme impossible yo8let fi kol situation.
+Ya3ni les cas eli verifinehom 3taw el comportement attendu.
+
+
+27. KIFECH T9ADDEM EL PROJET FEL SOUTENANCE
+===========================================
+El plan pour environ 5 minutes :
+
+1) El probleme w objectif : 30 secondes.
+"PhishGuard classe une URL selon un risque de phishing, a partir
+de caracteristiques du texte du lien. Le resultat est accessible
+dans une application web connectee a une API Flask."
+
+2) El donnees : 45 secondes.
+"Le dataset PhiUSIIL est fourni par UCI avec les etiquettes.
+Apres nettoyage, il reste 235 366 URL. J'utilise huit variables
+recalculees depuis l'URL, avec phishing comme classe positive."
+
+3) El methode : 1 minute.
+"Les domaines sont separes entre apprentissage, validation et test.
+Les candidats sont compares par F1 de validation. La Random Forest
+est retenue puis reentrainee sur apprentissage et validation."
+
+4) Resultats : 45 secondes.
+"Sur les 45 376 URL du test, l'exactitude est de 99,52 %, le rappel
+phishing de 98,90 % et le F1 de 0,9941. La matrice montre
+15 fausses alertes et 201 phishing manques."
+
+5) Demonstration : 1 minute.
+T7ot exemple, tenzel analyser, t7el variables, tchouf metriques,
+tjarreb erreur champ vide. Lezem tfassar chnowa ysir fi backend.
+
+6) Limites : 45 secondes.
+"Le corpus presente notamment un biais sur HTTPS. Les scores
+eleves ne garantissent pas une detection sur Internet. Une validation
+sur des donnees recentes independantes serait necessaire."
+
+Hedha exemple de presentation pour comprendre. Badlou b klemek,
+w ken prof tas2lek 3la ligne code, fassar chnowa tod5ol w chnowa trajja3.
+
+
+28. QUESTIONS EL PROF W REPONSES
+=================================
+Q1. 3lech classification w moch regression ?
+5ater el cible categorie legitime/phishing, moch valeur continue.
+El score continu houwa moyen bech na5dhou decision binaire.
+
+Q2. 3lech el classe positive phishing ?
+Bech precision w rappel y9isou el detection eli n7ebbou n9aymouha.
+
+Q3. 3lech ma esta3maltech les 54 variables originales ?
+Certaines variables y7ebbou HTML walla calcul externe. El application
+ta3tiha URL bark. 5tarna variables eli njamou n7asbouhom fel meme contexte.
+
+Q4. Domaine_groupe yod5ol fel modele ?
+Le. Yesta3mlouh pour split bech nafs domaine ma yet3awedch bin ensembles.
+Modele yod5ollou huit colonnes numeriques bark.
+
+Q5. 3lech validation w test séparés ?
+Validation bech na5tar. Test bech n9is final sans choix 3la asesou.
+
+Q6. Kifech 5tart Random Forest ?
+A3la F1 phishing fel validation m3a candidats el defines.
+El far9 m3a arbre profondeur 10 sghir ; ma n9oulch supériorité universelle.
+
+Q7. Est-ce que el modele final t3allem 3al test ?
+Le. T3allem 3la apprentissage + validation. Test domaine jdid wa7dou.
+
+Q8. 3lech les resultats 3alyin ?
+El data fiha relations 9weya, w collecte ta3ti biais kima HTTPS.
+Nwarri matrice w experience sans HTTPS, w n7added portee mta3 chiffres.
+
+Q9. El 99,52 % ya3ni hetha lien amn b 99,52 % ?
+Le. Hedhi accuracy 3la ensemble test el kol. Score mta3 URL wa7da
+7aja o5ra, w moch garantie de securite.
+
+Q10. Win yet7at el modele ?
+model/phishguard.joblib. Flask ychargih une fois ki yabda.
+
+Q11. Ki nenzel analyser, ysir fit() ?
+Le. Features + predict_proba + decision b seuil. Apprentissage deja sar.
+
+Q12. 3lech ta7ot nafs features.py fi API w apprentissage ?
+Bech les valeurs yet7asbou nafs el calcul w nafs ordre partout.
+
+Q13. Est-ce que PhishGuard ya7ell les sites suspects ?
+Le. El traitement ya3mel parsing w calcul texte, sans visite des URL.
+
+Q14. Les residus 3lech fihom zouz bandes ?
+5ater y binaire : e=-score pour y=0 w e=1-score pour y=1.
+
+Q15. Importance variable ya3ni variable cause phishing ?
+Le. Importance fi arbre description d'associations apprises w tnajem
+tet2athther b biais el data w tari9et calcul impurity.
+
+Q16. 3lech ma sta3maltech KNN ?
+Consigne ta9bel modele approprie. Les arbres ynajmou ychoufou relations
+non lineaires sur variables numeriques simples sans standardisation.
+El projet compare plusieurs candidats w yjustifi el choix.
+
+Q17. Chnowa ameliorations possibles ?
+Corpus recent externe, split temporel ki les dates disponibles,
+variables lexicales o5rin, etude biais w calibration 3la donnees dediees.
+Docker w CI/CD/cloud ynajmou extensions ba3d, moch realisations
+mawjoudin deja fel version livree.
+
+Q18. Est-ce que push GitHub ya3mel hebergement mta3 Flask ?
+Le. GitHub ya7fedh code w historique. Push 3la main wa7dou
+ma ychaghelch serveur Flask. Lancement local w deploiement cloud
+houma etapes mo5talfin.
+
+
+29. PROBLEMES COURANTS W KIFECH T7ELLHOM
+========================================
+"No module named flask" walla sklearn :
+Dependencies moch installees fel Python eli sta3maltou. Esta3mel
+nafs executable .venv pour pip install w pour app.py.
+
+"python n'est pas reconnu" :
+Python moch mawjoud fel PATH. Fel ordinateur actuel, executable
+parent mawjoud : ..\.venv\Scripts\python.exe depuis dossier phishguard.
+Fi ordinateur jdid lezem installation Python 3.12 w environnement local.
+
+"app.py introuvable" :
+Enti moch fel dossier s7i7. A3mel commande cd b chemin entre guillemets.
+
+Page ma tet7allech :
+Tverifi terminal serveur mazal ye5dem w adresse hiya
+http://127.0.0.1:5000. Ma testa3melch https pour serveur local hedha.
+
+Port 5000 deja utilise :
+Ken version o5ra mta3 app ye5dem fi terminal mte3ek, wa9afha b Ctrl+C
+w relance. Ma tsakkerch des processus Python inconnus : ynajmou
+ykounou notebooks walla travaux o5rin.
+
+"Indique une URL HTTP ou HTTPS..." :
+Format invalide. Ekteb URL complete, pas juste example.com.
+El rejet houni validation syntaxe, moch prediction phishing.
+
+"Modele absent" :
+Tverifi model/phishguard.joblib. Ken mawjoudch, t3awed entrainer.py
+avec les dependances installees, ba3d relance app.py.
+
+Les chiffres ma tbaddlouch ki 3awadt entrainement :
+Serveur charge ancien modele fi memoire. Relance serveur.
+Ken n7ebbou rapport w notebook a jour, n3awdou generation mte3hom zeda.
+
+Prediction mta3 lien ta3rfou ma3jbetekch :
+Model ynajjem yo8let. S7a7 format URL, chouf variables, w 7ot el cas
+comme exemple limite. Ma tbaddelch label walla score bel yed bech
+el demonstration tebda "parfaite".
+
+CSV original absent w telechargement ma ye5demch :
+Mochkla connexion/source possible. El rendu fih CSV original pour
+reproduction hors ligne ba3d installation dependencies. Verifi el fichier
+fi data/ avant ma t3awed telechargement.
+
+
+30. PETIT DICTIONNAIRE
+=======================
+Dataset          : ensemble d'exemples.
+Observation      : ligne mta3 data.
+Feature/variable : information d'entree.
+Target/cible     : reponse eli n7ebbou netwa93ouha.
+Label            : etiquette el ma3roufa fel data.
+Prediction       : reponse eli el modele yetwa9a3ha.
+Training         : apprentissage, fit().
+Inference        : utilisation mta3 modele deja entraine.
+Validation       : ensemble pour choisir entre candidats.
+Test             : ensemble final reserve pour evaluation.
+Hyperparametre   : reglage kima profondeur w nombre arbres.
+Overfitting      : trop d'adaptation aux exemples d'apprentissage.
+Leakage          : information ma lezemhech tod5ol tetserreb lel methode.
+Biais            : particularite/systeme collecte y2athther 3al mesure.
+Ablation         : retirer composant/variable pour etudier son effet.
+Seuil            : limite pour convertir score l classe.
+Calibration      : accord bin scores w frequences reelles.
+DataFrame        : tableau de donnees fel Python/Pandas.
+NaN              : valeur manquante.
+API              : interface pour echanger demande/reponse.
+Endpoint/route   : adresse mta3 fonctionnalite API.
+JSON             : format d'echange de donnees.
+Backend          : traitement serveur, houni Python/Flask.
+Frontend         : page w interactions fel navigateur.
+WSGI             : interface standard bin serveur Python w application web.
+Joblib           : outil pour sauvegarder/recharger objets Python.
+Notebook         : document fih code, texte w sorties executees.
+Commit           : version enregistree fi historique Git.
+main             : esm branche principale mta3 depot.
+Remote/origin    : lien el depot distant, houni GitHub.
+Push             : envoyer commits locaux lel depot distant.
+
+
+31. REVISION EXPRESS W CHECKLIST
+================================
+Ken 3andek 10 minutes 9bal soutenance, lezem ta3ref :
+1) Sujet : detection du phishing b texte URL.
+2) Source : PhiUSIIL, UCI, labels deja fournis.
+3) Convention : 1 = phishing, 0 = legitime.
+4) Donnees : 235 366 URL apres nettoyage.
+5) Entrees : 8 variables numeriques, calculees automatiquement.
+6) Split : domaines separes, train/validation/test.
+7) Choix : F1 validation, Random Forest retenue.
+8) Final : reentrainement train+validation, puis test reserve.
+9) Test : 99,52 % accuracy, F1 0,9941, 15 FP w 201 FN.
+10) Limite : biais HTTPS, pas de garantie sur nouveau site reel.
+11) API : POST /api/predict avec JSON contenant url.
+12) Interface : HTML/CSS/JS -> Flask -> modele -> JSON -> affichage.
+
+Exercice pour toi, sans ta9ra el correction :
+Fi matrice, ken URL legitime w el modele 9al phishing, FP walla FN ?
+Correction : FP, fausse alerte.
+
+Fi nouveau lien, utilisateur lezem y3abbi les 8 variables ?
+Correction : le, el fonction extraire_variables t7asbhom.
+
+El modele ychargi CSV w yet3allem ki nenzel analyser ?
+Correction : le, Joblib deja entraine ; ya3mel inference.
+
+Chnowa el far9 bin 99,52 % accuracy w score URL = 0,8 ?
+Correction : accuracy mesure sur ensemble test ; 0,8 score d'une entree.
+
+Ken 7aja ma fhemt'hech, arja3 lel chapitre eli yfassarha w jarrab
+ta7kiha b klemek. A7sen preparation hiya ta3mel demonstration
+bidek w t9oul chnowa ysir fi kol etape.
+
+AVANT DEPOT DU RENDU
+- Chouf LIRE_MOI.txt w lancement local.
+- Teste formulaire valide w URL invalide.
+- Tverifi metriques w explication des erreurs.
+- A9ra rapport w source/licence du dataset.
+- Conserve limite verification visuelle comme maktouba fel bilan.
+- Fiche hedhi aide pour comprendre ; rapport scientifique howa PDF.
+- ZIP lezem ykoun fih code, modele, interface, rapport w instructions.
+
+FIN EL FICHE
